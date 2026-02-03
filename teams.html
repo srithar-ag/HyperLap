@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F1 Teams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&family=Teko:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="teams.css">
+</head>
+<body>
+
+<header>
+    <nav class="topnav">
+        <div class="brand">
+            <div class="logo">
+                <img src="images/teams/f1logo.png" alt="F1 Logo">
+            </div>
+            <div>
+                <h1>Futuristic Hub</h1>
+                <p>live Tech · Teams · Cars</p>
+            </div>
+        </div>
+
+        <div class="navlinks">
+            <a class="nav-btn" href="index.html">Home</a>
+            <a class="nav-btn active" href="teams.html">Teams</a>
+            <a class="nav-btn" href="drivers.html">Drivers</a>
+            <a class="nav-btn" href="cars.html">Cars & Tech</a>
+            <a class="nav-btn" href="index.html#schedule">Schedule</a>
+        </div>
+
+        <div class="nav-right">
+            <input id="search" placeholder="Search drivers, teams, circuits">
+            <a href="login.html" class="nav-login">Sign In</a>
+            <div class="pill">Now live</div>
+        </div>
+    </nav>
+
+</header>
+
+
+<section class="teams-list">
+
+    <!-- TEAM TEMPLATE -->
+    <div class="team-card" style="background-image: url('images/teams/redbull.png')">
+        <div class="team-info-box">
+            <h1>RED BULL RACING</h1>
+            <p class="subtitle">Dominance. Precision. Power.</p>
+
+            <p class="desc">
+                Red Bull Racing continues to redefine performance in Formula 1 with state-of-the-art aero,
+                elite engineering and the unstoppable Max Verstappen.
+            </p>
+
+            <div class="drivers">
+                <span>Max Verstappen</span>
+                <span>Sergio Pérez</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/ferrari.png')">
+        <div class="team-info-box">
+            <h1>FERRARI</h1>
+            <p class="subtitle">Passion. Legacy. Speed.</p>
+            <p class="desc">
+                The Prancing Horse stands as the oldest and most iconic team in F1 — combining heritage
+                with relentless modern innovation.
+            </p>
+            <div class="drivers">
+                <span>Charles Leclerc</span>
+                <span>Carlos Sainz</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/mercedes.png')">
+        <div class="team-info-box">
+            <h1>MERCEDES AMG</h1>
+            <p class="subtitle">Engineering Excellence.</p>
+            <p class="desc">
+                Mercedes continues pushing engineering boundaries through precision,
+                control and relentless consistency.
+            </p>
+            <div class="drivers">
+                <span>Lewis Hamilton</span>
+                <span>George Russell</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/mclaren.png')">
+        <div class="team-info-box">
+            <h1>MCLAREN</h1>
+            <p class="subtitle">Innovation. Young Talent. Orange Spirit.</p>
+            <p class="desc">
+                An iconic British team rising back to the top with futuristic aero and sharp driver lineup.
+            </p>
+            <div class="drivers">
+                <span>Lando Norris</span>
+                <span>Oscar Piastri</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/astonmartin.png')">
+        <div class="team-info-box">
+            <h1>ASTON MARTIN</h1>
+            <p class="subtitle">Luxury. Power. Ambition.</p>
+            <p class="desc">
+                The green racing machine focused on rapid growth, aggressive development and elite leadership.
+            </p>
+            <div class="drivers">
+                <span>Fernando Alonso</span>
+                <span>Lance Stroll</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/alpine.png')">
+        <div class="team-info-box">
+            <h1>ALPINE</h1>
+            <p class="subtitle">French Engineering. Aero Precision.</p>
+            <p class="desc">
+                Renault’s racing identity — blending technical innovation and bold performance targets.
+            </p>
+            <div class="drivers">
+                <span>Esteban Ocon</span>
+                <span>Pierre Gasly</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/williams.png')">
+        <div class="team-info-box">
+            <h1>WILLIAMS</h1>
+            <p class="subtitle">Legacy. Rebuild. Blue Identity.</p>
+            <p class="desc">
+                A historic F1 team rebuilding itself with modern engineering and young talent.
+            </p>
+            <div class="drivers">
+                <span>Alex Albon</span>
+                <span>Logan Sargeant</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card" style="background-image: url('images/teams/haas.png')">
+        <div class="team-info-box">
+            <h1>HAAS F1 TEAM</h1>
+            <p class="subtitle">American. Compact. Strategic.</p>
+            <p class="desc">
+                The only American team on the grid, focused on efficiency, simplicity, and sharp race execution.
+            </p>
+            <div class="drivers">
+                <span>Nico Hülkenberg</span>
+                <span>Kevin Magnussen</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+      }
+    });
+  });
+
+  const hiddenElements = document.querySelectorAll('.team-card');
+  hiddenElements.forEach((el) => observer.observe(el));
+
+  // 1. Select the search input and all team cards
+  const searchInput = document.getElementById('search');
+  const teamCards = document.querySelectorAll('.team-card');
+
+  // 2. Listen for typing
+  searchInput.addEventListener('input', (e) => {
+    // Get what the user typed (convert to lowercase for easy matching)
+    const value = e.target.value.toLowerCase();
+
+    teamCards.forEach(card => {
+      // Get the team name and driver names from the card
+      const teamName = card.querySelector('h1').innerText.toLowerCase();
+      const drivers = card.querySelector('.drivers').innerText.toLowerCase();
+
+      // 3. Check if the typed text exists in the Name OR Drivers
+      const isMatch = teamName.includes(value) || drivers.includes(value);
+
+      // 4. Show or Hide the card based on the match
+      if (isMatch) {
+        card.style.display = "flex";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+
+  // 3D TILT EFFECT
+  const cards = document.querySelectorAll('.team-card');
+
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      // 1. Get position of mouse relative to the card
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      // 2. Calculate the center of the card
+      const centerX = rect.width / 1;
+      const centerY = rect.height / 1;
+
+      // 3. Calculate rotation (max rotation set to +/- 10 degrees)
+      // We invert X (multiply by -1) so it tilts towards the mouse
+      const rotateX = ((y - centerY) / centerY) * -6; 
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      // 4. Apply the styles
+      // We set transition to 'none' so the tilt is instant (no lag)
+      card.style.transition = 'none';
+      // perspective(1000px) creates the 3D depth
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    // 5. Reset when mouse leaves
+    card.addEventListener('mouseleave', () => {
+      // Add a smooth transition back to flat
+      card.style.transition = 'transform 0.6s ease';
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    });
+  });
+</script>
+
+<footer class="f1-footer">
+
+    <div class="footer-top">
+      <img src="images/teams/f1logo.png" alt="F1 Logo" class="footer-logo">
+
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Subscription</a>
+        <a href="#">Terms Of Use</a>
+        <a href="#">F1 Help</a>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-languages">
+        <span class="active">EN</span>
+        <span>FR</span>
+        <span>DE</span>
+        <span>ES</span>
+        <span>NL</span>
+        <span>PT</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Futuristic F1 Hub — Built for racing fans.
+    </div>
+
+</footer>
+</body>
